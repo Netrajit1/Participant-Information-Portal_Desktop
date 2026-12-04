@@ -1,180 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NECTAR | Participant Information Portal</title>
+    <meta name="theme-color" content="#0b356f">
 
-    <link rel="stylesheet"
-          href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+    <title>NECTAR Participant Information Portal</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- ArcGIS JavaScript API -->
+    <script src="https://js.arcgis.com/4.32/"></script>
 </head>
 
 <body>
-<div class="portal-container">
 
-    <!-- LEFT: SEARCH AND PARTICIPANT DETAILS -->
-    <main class="left-panel">
+<main class="page">
 
-        <div class="panel-heading">
-            <div class="heading-icon">✦</div>
-            <div>
-                <h1>Participant Portal</h1>
-                <p>Accommodation &amp; Travel Assistance</p>
-            </div>
+    <!-- ================= HEADER ================= -->
+
+    <header class="portal-header">
+
+        <div class="brand-mark">N</div>
+
+        <div class="header-content">
+            <p class="eyebrow">NECTAR · PARTICIPANT SERVICES</p>
+
+            <h1>Participant Information Portal</h1>
+
+            <p class="subtitle">
+                Accommodation &amp; Travel Assistance
+            </p>
         </div>
 
-        <section class="search-section" id="searchSection">
+        <div class="portal-status">
+            <span class="status-dot"></span>
+            <span>ArcGIS Enterprise</span>
+        </div>
 
-            <div class="section-intro">
-                <h2>Find Your Information</h2>
-                <p>Search using your registered name or contact number.</p>
+    </header>
+
+
+    <!-- ================= MAIN TWO-COLUMN LAYOUT ================= -->
+
+    <div class="portal-grid">
+
+        <!-- ================= SEARCH SECTION ================= -->
+
+        <section id="searchSection" class="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PARTICIPANT LOOKUP</p>
+                    <h2>Find Your Details</h2>
+                </div>
             </div>
 
-            <div class="search-card">
+            <p class="section-description">
+                Search using your registered name or contact number
+                to view your accommodation and travel information.
+            </p>
 
-                <div class="search-mode">
-                    <button type="button"
-                            class="mode-button active"
-                            id="nameModeButton">
-                        Name
-                    </button>
 
-                    <button type="button"
-                            class="mode-button"
-                            id="phoneModeButton">
-                        Phone Number
-                    </button>
+            <!-- SEARCH MODE -->
+
+            <div class="mode-switch" role="group" aria-label="Search type">
+
+                <button
+                    type="button"
+                    id="nameModeButton"
+                    class="mode-button active">
+
+                    Participant Name
+
+                </button>
+
+                <button
+                    type="button"
+                    id="phoneModeButton"
+                    class="mode-button">
+
+                    Contact Number
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH INPUT -->
+
+            <label id="searchLabel" for="searchInput">
+                Participant Name
+            </label>
+
+            <input
+                type="text"
+                id="searchInput"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter participant name">
+
+            <p id="helperText" class="helper-text">
+                Enter at least 2 letters and select your name
+                from the suggestions.
+            </p>
+
+
+            <!-- STATUS -->
+
+            <div
+                id="status"
+                class="status-message info"
+                role="status"
+                aria-live="polite">
+
+                Enter your details to continue.
+
+            </div>
+
+
+            <!-- NAME SUGGESTIONS -->
+
+            <div id="suggestionPanel" class="suggestion-panel" hidden>
+
+                <div class="suggestion-heading">
+
+                    <span id="suggestionTitle">
+                        Participant Suggestions
+                    </span>
+
+                    <span id="suggestionCount"></span>
+
                 </div>
 
-                <div class="search-input-area">
-                    <label for="searchInput" id="searchLabel">
-                        Participant Name
-                    </label>
+                <div
+                    id="suggestions"
+                    class="suggestions-list"
+                    role="listbox"
+                    aria-label="Matching participants">
+                </div>
 
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Enter participant name"
-                        autocomplete="off"
-                        inputmode="text">
+            </div>
 
-                    <p id="helperText">
-                        Enter at least 2 letters to find your name.
+
+            <!-- SEARCH BUTTON -->
+
+            <button
+                type="button"
+                id="searchButton"
+                class="search-button">
+
+                <span>⌕</span>
+                Search Participant
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= P.S. SECTION ================= -->
+
+        <section class="ps-section">
+
+            <div class="ps-card">
+
+                <div class="ps-heading">
+                    <span class="ps-icon">ℹ</span>
+
+                    <h3>
+                        P.S. – Participant Support &amp; Assistance
+                    </h3>
+                </div>
+
+                <div class="ps-content">
+
+                    <p>
+                        Please ensure that the details entered match
+                        the information provided during registration.
                     </p>
+
+                    <p>
+                        If your information is not displayed or any
+                        discrepancy is found, kindly contact the
+                        organising team for assistance.
+                    </p>
+
+                    <p>
+                        Accommodation and travel arrangements are
+                        subject to confirmation by the organising
+                        committee.
+                    </p>
+
                 </div>
 
-                <div id="status" role="status"
-                     aria-live="polite"></div>
 
-                <div id="suggestionPanel" hidden>
-                    <div class="suggestion-header">
-                        <span id="suggestionTitle">
-                            Participant Suggestions
-                        </span>
-                        <span id="suggestionCount"></span>
+                <!-- TRAVEL ASSISTANCE HIGHLIGHT -->
+
+                <div class="travel-assistance">
+
+                    <h4>
+                        <span>✈</span>
+                        Travel Assistance
+                    </h4>
+
+                    <p>
+                        For assistance related to travel from
+                        Guwahati LGBI Airport / Guwahati Railway Station,
+                        please contact:
+                    </p>
+
+                    <div class="contact-person">
+
+                        <strong>DIGANTA DEKA</strong>
+
+                        <a href="tel:+917002172419">
+                            +91 7002172419
+                        </a>
+
                     </div>
 
-                    <div id="suggestions"></div>
+                    <div class="contact-person">
+
+                        <strong>RIPON LAHKAR</strong>
+
+                        <a href="tel:+918136022706">
+                            +91 8136022706
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <button type="button" id="searchButton">
-                    Search Participant
-                    <span>→</span>
-                </button>
-
             </div>
-        </section>
-
-        <!-- PARTICIPANT DETAILS -->
-        <section id="detailsSection" hidden>
-
-            <div class="details-header">
-                <div>
-                    <h2>Participant Details</h2>
-                    <p>Accommodation &amp; travel information</p>
-                </div>
-
-                <button type="button" id="backButton">
-                    ← Back
-                </button>
-            </div>
-
-            <div id="recordCard"></div>
 
         </section>
 
-        <div class="left-footer">
-            NECTAR | Government of India
-        </div>
-
-    </main>
+    </div>
 
 
-    <!-- RIGHT: P.S. SECTION -->
-    <aside class="right-panel">
+    <!-- ================= PARTICIPANT DETAILS ================= -->
 
-        <div class="ps-top">
-            <div class="ps-icon">i</div>
+    <section id="detailsSection" class="details-section" hidden>
 
-            <span>IMPORTANT INFORMATION</span>
-        </div>
+        <div class="details-heading">
 
-        <div class="ps-content">
-
-            <h2>Participant Support &amp; Assistance</h2>
-
-            <div class="ps-divider"></div>
-
-            <div class="ps-item">
-                <div class="ps-number">01</div>
-                <p>
-                    Please ensure that the details entered match
-                    the information provided during registration.
-                </p>
+            <div>
+                <p class="eyebrow">REGISTERED INFORMATION</p>
+                <h2>Participant Details</h2>
             </div>
 
-            <div class="ps-item">
-                <div class="ps-number">02</div>
-                <p>
-                    If your information is not displayed or any
-                    discrepancy is found, kindly contact the
-                    organising team for assistance.
-                </p>
-            </div>
+            <button
+                type="button"
+                id="backButton"
+                class="back-button">
 
-            <div class="ps-item">
-                <div class="ps-number">03</div>
-                <p>
-                    Accommodation and travel arrangements are
-                    subject to confirmation by the organising
-                    committee.
-                </p>
-            </div>
+                ← Back to Search
 
-            <div class="ps-item">
-                <div class="ps-number">04</div>
-                <p>
-                    For assistance, please contact the
-                    Event Coordination Team.
-                </p>
-            </div>
+            </button>
 
         </div>
 
-        <div class="ps-bottom">
-            <div class="support-label">NEED ASSISTANCE?</div>
-            <p>NECTAR Event Coordination Team</p>
-            <div class="ps-brand">NECTAR</div>
-            <small>North East Centre for Technology Application and Reach</small>
-        </div>
+        <div id="recordCard" class="record-card"></div>
 
-    </aside>
+    </section>
 
-</div>
 
-<script src="https://js.arcgis.com/4.30/"></script>
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="portal-footer">
+
+        <span>NECTAR · Participant Information Portal</span>
+
+        <span>Powered by ArcGIS Enterprise</span>
+
+    </footer>
+
+</main>
+
+
 <script src="script.js"></script>
 
 </body>
