@@ -138,8 +138,8 @@ function setMode(mode) {
             "Enter at least 2 letters and select your name from the suggestions.";
         elements.suggestionTitle.textContent = "Participant Suggestions";
     } else {
-        elements.searchLabel.textContent = "Contact Number";
-        elements.searchInput.placeholder = "Enter 10-digit contact number";
+        elements.searchLabel.textContent = "Contact Number (without Country Code)";
+        elements.searchInput.placeholder = "Enter your registred contact number";
         elements.searchInput.type = "tel";
         elements.searchInput.inputMode = "numeric";
         elements.helperText.textContent =
@@ -173,15 +173,15 @@ function handleInput() {
         return;
     }
 
-    // Phone search: allow digits only, maximum 10
-    const digits = value.replace(/\D/g, "").slice(0, 10);
+    // Phone search: allow digits only, maximum 13
+    const digits = value.replace(/\D/g, "").slice(0, 13);
 
     if (elements.searchInput.value !== digits) {
         elements.searchInput.value = digits;
     }
 
-    if (digits.length < 10) {
-        showStatus("Please enter all 10 digits of your registered number.", "info");
+    if (digits.length < 8) {
+        showStatus("Please enter your registered number.", "info");
     } else {
         showStatus("Click Search to find your details.", "info");
     }
