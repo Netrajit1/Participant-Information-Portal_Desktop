@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NECTAR | Participant Information Portal</title>
+
+    <link rel="stylesheet"
+          href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="portal-container">
+
+    <!-- LEFT: SEARCH AND PARTICIPANT DETAILS -->
+    <main class="left-panel">
+
+        <div class="panel-heading">
+            <div class="heading-icon">✦</div>
+            <div>
+                <h1>Participant Portal</h1>
+                <p>Accommodation &amp; Travel Assistance</p>
+            </div>
+        </div>
+
+        <section class="search-section" id="searchSection">
+
+            <div class="section-intro">
+                <h2>Find Your Information</h2>
+                <p>Search using your registered name or contact number.</p>
+            </div>
+
+            <div class="search-card">
+
+                <div class="search-mode">
+                    <button type="button"
+                            class="mode-button active"
+                            id="nameModeButton">
+                        Name
+                    </button>
+
+                    <button type="button"
+                            class="mode-button"
+                            id="phoneModeButton">
+                        Phone Number
+                    </button>
+                </div>
+
+                <div class="search-input-area">
+                    <label for="searchInput" id="searchLabel">
+                        Participant Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Enter participant name"
+                        autocomplete="off"
+                        inputmode="text">
+
+                    <p id="helperText">
+                        Enter at least 2 letters to find your name.
+                    </p>
+                </div>
+
+                <div id="status" role="status"
+                     aria-live="polite"></div>
+
+                <div id="suggestionPanel" hidden>
+                    <div class="suggestion-header">
+                        <span id="suggestionTitle">
+                            Participant Suggestions
+                        </span>
+                        <span id="suggestionCount"></span>
+                    </div>
+
+                    <div id="suggestions"></div>
+                </div>
+
+                <button type="button" id="searchButton">
+                    Search Participant
+                    <span>→</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- PARTICIPANT DETAILS -->
+        <section id="detailsSection" hidden>
+
+            <div class="details-header">
+                <div>
+                    <h2>Participant Details</h2>
+                    <p>Accommodation &amp; travel information</p>
+                </div>
+
+                <button type="button" id="backButton">
+                    ← Back
+                </button>
+            </div>
+
+            <div id="recordCard"></div>
+
+        </section>
+
+        <div class="left-footer">
+            NECTAR | Government of India
+        </div>
+
+    </main>
+
+
+    <!-- RIGHT: P.S. SECTION -->
+    <aside class="right-panel">
+
+        <div class="ps-top">
+            <div class="ps-icon">i</div>
+
+            <span>IMPORTANT INFORMATION</span>
+        </div>
+
+        <div class="ps-content">
+
+            <h2>Participant Support &amp; Assistance</h2>
+
+            <div class="ps-divider"></div>
+
+            <div class="ps-item">
+                <div class="ps-number">01</div>
+                <p>
+                    Please ensure that the details entered match
+                    the information provided during registration.
+                </p>
+            </div>
+
+            <div class="ps-item">
+                <div class="ps-number">02</div>
+                <p>
+                    If your information is not displayed or any
+                    discrepancy is found, kindly contact the
+                    organising team for assistance.
+                </p>
+            </div>
+
+            <div class="ps-item">
+                <div class="ps-number">03</div>
+                <p>
+                    Accommodation and travel arrangements are
+                    subject to confirmation by the organising
+                    committee.
+                </p>
+            </div>
+
+            <div class="ps-item">
+                <div class="ps-number">04</div>
+                <p>
+                    For assistance, please contact the
+                    Event Coordination Team.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="ps-bottom">
+            <div class="support-label">NEED ASSISTANCE?</div>
+            <p>NECTAR Event Coordination Team</p>
+            <div class="ps-brand">NECTAR</div>
+            <small>North East Centre for Technology Application and Reach</small>
+        </div>
+
+    </aside>
+
+</div>
+
+<script src="https://js.arcgis.com/4.30/"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
